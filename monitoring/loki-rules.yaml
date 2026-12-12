@@ -20,14 +20,18 @@ groups:
       - alert: UserUnitFailed
         expr: |
           sum by (service, user_unit) (
-            count_over_time(
-              {syslog_identifier="systemd", transport="journal", service=~".+", user_unit=~".+", user_unit!="transient"}
-                |~ "(?i)failed with result" [30m]
+            sum by (service, user_unit, boot_id) (
+              count_over_time(
+                {syslog_identifier="systemd", transport="journal", service=~".+", user_unit=~".+", user_unit!="transient"}
+                  |~ "(?i)failed with result" [30m]
+              )
             )
+            and on (boot_id)
+            sum by (boot_id) (count_over_time({job="systemd-journal"} [5m]))
           ) > 0
         for: 10m
         labels:
           severity: warning
         annotations:
           summary: "{{ $labels.service }}: {{ $labels.user_unit }} failed"
-          description: "A container or a timer job of the service user, podman-auto-update included."
+          description: "A container or a timer job of the service user, podman-auto-update included. Failures of an earlier boot do not count."

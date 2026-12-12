@@ -70,6 +70,10 @@ loki.relabel "journal" {
     source_labels = ["__journal__uid"]
     target_label  = "emitter_uid"
   }
+  rule {
+    source_labels = ["__journal__boot_id"]
+    target_label  = "boot_id"
+  }
 {% for field in ['__journal__uid', '__journal__systemd_owner_uid'] %}{% for svc in base_setup_services %}
   rule {
     source_labels = ["{{ field }}"]

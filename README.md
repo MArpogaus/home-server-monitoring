@@ -123,6 +123,7 @@ no other label.
 | `priority` | `PRIORITY` | yes |
 | `transport` | `_TRANSPORT` | no |
 | `emitter_uid` | `_UID` | no |
+| `boot_id` | `_BOOT_ID` | no |
 | `service` | the `base_setup_services` name whose uid is `_SYSTEMD_OWNER_UID`, else `_UID` | no |
 
 `service` covers every line of a service user's processes. These are its user
@@ -168,7 +169,7 @@ still carries its service.
 | Alert | Severity | Fires when |
 |---|---|---|
 | `ContainerRestartLoop` | critical | A service's unit restarts more than 5 times in 15 minutes |
-| `UserUnitFailed` | warning | A service's unit fails, `podman-auto-update.service` included |
+| `UserUnitFailed` | warning | A service's unit fails in the current boot, `podman-auto-update.service` included |
 | `TargetDown` | critical | A scrape target is down for 5 minutes |
 | `HostMemoryPressure` | critical | All tasks stall on memory more than 10 % of the time for 10 minutes |
 | `OomKill` | warning | The kernel OOM killer ends a process |
