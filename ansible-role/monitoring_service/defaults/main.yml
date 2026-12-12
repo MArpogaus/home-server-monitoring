@@ -5,7 +5,7 @@ monitoring_service_alloy_image: "docker.io/grafana/alloy:v1.21.3"
 monitoring_service_prometheus_image: "docker.io/prom/prometheus:v3.17.0"
 monitoring_service_alertmanager_image: "docker.io/prom/alertmanager:v0.34.2"
 monitoring_service_node_exporter_image: "docker.io/prom/node-exporter:v1.13.1"
-monitoring_service_blackbox_image: "docker.io/prom/blackbox-exporter:v0.29.1"
+monitoring_service_blackbox_image: "docker.io/prom/blackbox-exporter:v0.30.0"
 
 monitoring_service_probe_urls: []
 
