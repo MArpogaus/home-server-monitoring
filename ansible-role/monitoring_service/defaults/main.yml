@@ -1,11 +1,11 @@
 ---
-monitoring_service_grafana_image: "docker.io/grafana/grafana:13.4.1"
-monitoring_service_loki_image: "docker.io/grafana/loki:3.7.11"
-monitoring_service_alloy_image: "docker.io/grafana/alloy:v1.23.0"
-monitoring_service_prometheus_image: "docker.io/prom/prometheus:v3.17.0"
-monitoring_service_alertmanager_image: "docker.io/prom/alertmanager:v0.35.1"
-monitoring_service_node_exporter_image: "docker.io/prom/node-exporter:v1.13.1"
-monitoring_service_blackbox_image: "docker.io/prom/blackbox-exporter:v0.30.0"
+monitoring_service_grafana_image: "docker.io/grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7"
+monitoring_service_loki_image: "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+monitoring_service_alloy_image: "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74"
+monitoring_service_prometheus_image: "docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+monitoring_service_alertmanager_image: "docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36"
+monitoring_service_node_exporter_image: "docker.io/prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe"
+monitoring_service_blackbox_image: "docker.io/prom/blackbox-exporter:v0.30.0@sha256:a4b19cef2800d1ab47dd77f7feb9cd9295d45419b0354339f45c912358b5286e"
 
 monitoring_service_probe_urls: []
 
