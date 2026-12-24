@@ -10,8 +10,8 @@ The branch flow, the hooks, the releases and the house style are in
   `emitter_uid="0"` for PID 1 and root daemons and `transport` for kernel and
   audit lines. For a service user's manager, it pins `service` plus
   `transport="journal"`. A container writes as `syslog` or `stdout`, so it
-  cannot pass for its manager. A pod with the journald log driver also writes as `journal`, with
-  `container` set, so a rule on its lines pins `container`.
+  cannot pass for its manager. A pod with the journald log driver also writes as
+  `journal`, with `container` set, so a rule on its lines pins `container`.
 - A rule on `syslog_identifier` trusts every container of that service, because
   the sender chooses the identifier.
 - The window of a count rule must be longer than its `for:`. One line keeps
@@ -19,7 +19,8 @@ The branch flow, the hooks, the releases and the house style are in
   `for: w`.
 - Loki's ruler logs the match string of every rule, so `loki.yaml` runs Loki at
   `warn`. Otherwise a rule matches Loki's own log.
-- Check a rule file with `promtool check rules` or `lokitool rules lint --dry-run`.
+- Check a rule file with `promtool check rules` or
+  `lokitool rules lint --dry-run`.
 
 ## Dashboards
 
