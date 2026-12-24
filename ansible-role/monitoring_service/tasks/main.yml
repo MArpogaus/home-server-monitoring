@@ -4,7 +4,7 @@
     src: alloy_journal_watch.cil
     dest: /etc/selinux/local/
     owner: root
-    mode: '0644'
+    mode: "0644"
   register: monitoring_service_watch_policy
 
 - name: Read the loaded SELinux modules
