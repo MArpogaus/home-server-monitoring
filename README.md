@@ -132,9 +132,9 @@ still carries its service.
 
 | Severity | Meaning | Repeats | Resolved message |
 |---|---|---|---|
-| `critical` | Data at risk, or a service is down | `critical`, 4 h | yes |
-| `warning` | Needs attention within a day | `default`, 24 h | yes |
-| `info` | An event | `info`, 1 h while it fires | no |
+| `critical` | Data at risk, or a service is down | 4 h | yes |
+| `warning` | Needs attention within a day | 24 h | yes |
+| `info` | An event | 1 h while it fires | no |
 
 | Alert | Severity | Fires when |
 |---|---|---|
