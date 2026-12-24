@@ -34,3 +34,8 @@ repos:
         language: pygrep
         entry: '(?i)^(co-authored-by|assisted-by):|^\W*generated (with|by)\b|🤖'
         stages: [commit-msg]
+      - id: exact-tag-needs-digest
+        name: an image with an exact tag carries its digest
+        language: pygrep
+        entry: '_image: *"[^"@]*:v?[0-9]+\.[0-9]+\.[0-9]+"'
+        files: defaults/main\.yml$

@@ -54,7 +54,6 @@ delete it by hand.
 
 ## Checks in this repository
 
-- Hooks: the basics, ansible-lint and commitizen.
 - Ansible variables are `<role>_*`.
 - Renovate updates the container image tags in the role defaults, through the
   preset that `.github/renovate.json` extends.
