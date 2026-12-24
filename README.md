@@ -194,11 +194,10 @@ still carries its service.
 The contract is in `home-server-template/README.md`. The role also needs the
 `dir` of every `base_setup_services` entry, which a pre-task in `site.yml` adds.
 
-## LLM coding tools
+## Use of LLM Coding Tools
 
-LLM-based coding tools write most of the code and documentation of this
-project. The maintainer sets the goals and the design, reviews every change and
-is responsible for it. Each change runs on a VM before it reaches a host.
+This project was developed with the help of LLM coding assistants. The authors
+reviewed and take responsibility for all content.
 
 ## License
 
