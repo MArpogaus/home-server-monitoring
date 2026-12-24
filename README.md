@@ -29,7 +29,6 @@ hostname and no port for the proxy.
 | `monitoring_service_metrics_retention` | `90d` | How long Prometheus keeps metrics |
 | `monitoring_service_metrics_retention_size` | `2GB` | How much disk Prometheus uses at most; it drops the oldest data first |
 | `monitoring_service_logs_retention` | `30d` | How long Loki keeps logs |
-| `monitoring_service_alert_repeat` | `{}` | How often an open alert repeats, merged over `critical: 4h`, `info: 1h` and `default: 24h`, which covers `warning` |
 | `monitoring_service_probe_urls` | `[]` | URLs that blackbox probes |
 | `monitoring_service_alert_webhook_url` | empty | Where Alertmanager posts; empty keeps the alerts in Grafana |
 | `monitoring_service_alert_webhook_token` | empty | Bearer token for the webhook |
@@ -160,7 +159,7 @@ still carries its service.
 
 ## Alerts
 
-| Severity | Meaning | Repeats (`monitoring_service_alert_repeat`) | Resolved message |
+| Severity | Meaning | Repeats | Resolved message |
 |---|---|---|---|
 | `critical` | Data at risk, or a service is down | `critical`, 4 h | yes |
 | `warning` | Needs attention within a day | `default`, 24 h | yes |

@@ -1,14 +1,14 @@
 route:
   receiver: webhook
   group_by: ['...']
-  repeat_interval: {{ monitoring_service_alert_repeat_merged.default }}
+  repeat_interval: 24h
   routes:
     - matchers: [severity="critical"]
-      repeat_interval: {{ monitoring_service_alert_repeat_merged.critical }}
+      repeat_interval: 4h
     - matchers: [severity="info"]
       receiver: webhook-info
       group_wait: 10s
-      repeat_interval: {{ monitoring_service_alert_repeat_merged.info }}
+      repeat_interval: 1h
 
 inhibit_rules:
   - source_matchers: [alertname="LogShippingStopped"]
