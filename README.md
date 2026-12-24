@@ -96,18 +96,6 @@ role collects them from `home-server` and from each `home-server/services/<name>
   `/var/lib/node-textfile/<name>.prom` through a temporary file and a rename.
   A rule compares its timestamp with `time()`.
 
-### Dashboards
-
-- A dashboard is JSON maintained by hand: edit it in Grafana, export it,
-  delete its `links`, and commit it.
-- The role adds one link bar to every dashboard: this repository's first, then
-  `home-server`'s, then each service's in the order of `base_setup_services`.
-- A metric query over `| json` aggregates `by (...)`, because every JSON field
-  becomes a label.
-- An `unwrap` carries `| __error__=""`, so a line without the field drops out.
-- Label-less series of several queries share the first legend. Name each one
-  with `label_replace`.
-
 ## Labels
 
 Alloy sets these labels on every journal line. Rules and dashboards select on
@@ -129,23 +117,6 @@ no other label.
 manager, its container output and its containers' `/dev/log`. journald takes
 `_SYSTEMD_OWNER_UID` from the cgroup. A container process under a subuid thus
 still carries its service.
-
-## Writing a log rule
-
-- A rule that must not be forgeable pins labels that journald sets. It pins
-  `emitter_uid="0"` for PID 1 and root daemons and `transport` for kernel and
-  audit lines. For a service user's manager, it pins `service` plus
-  `transport="journal"`. A container writes as `syslog` or `stdout`, so it cannot pass for
-  its manager. A pod with the journald log driver also writes as `journal`, with
-  `container` set, so a rule on its lines pins `container`.
-- A rule on `syslog_identifier` trusts every container of that service, because
-  the sender chooses the identifier.
-- The window of a count rule must be longer than its `for:`. One line keeps
-  `count_over_time(...[w]) > 0` true for exactly `w`, so it never reaches
-  `for: w`.
-- Loki's ruler logs the match string of every rule, so `loki.yaml` runs Loki at
-  `warn`. Otherwise a rule matches Loki's own log.
-- Check a rule file with `promtool check rules` or `lokitool rules lint --dry-run`.
 
 ## Loki limits
 
