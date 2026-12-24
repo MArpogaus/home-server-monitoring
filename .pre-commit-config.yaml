@@ -1,4 +1,5 @@
 ---
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
@@ -14,14 +15,22 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/ansible/ansible-lint
-    rev: 9bce2bfb8f4a984e6b13767bc0d6bf0a49492164  # frozen: v26.10.1
+    rev: b5609548ec49df35aabb89b6cb71de8f398cd195  # frozen: v26.11.1
     hooks:
       - id: ansible-lint
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: f690817de25831a37094ca35af5ada05c909ff1c  # frozen: v4.19.3
+    rev: e153e14bdac00edc46e390e4f99cbc6bbf808ef6  # frozen: v4.19.4
     hooks:
       - id: commitizen
         stages: [commit-msg]
       - id: commitizen-branch
         stages: [pre-push]
+
+  - repo: local
+    hooks:
+      - id: no-ai-attribution
+        name: commit messages carry no AI attribution
+        language: pygrep
+        entry: '(?i)^(co-authored-by|assisted-by):|^\W*generated (with|by)\b|🤖'
+        stages: [commit-msg]
