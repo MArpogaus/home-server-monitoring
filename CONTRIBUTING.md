@@ -9,8 +9,8 @@ The branch flow, the hooks, the releases and the house style are in
 - A rule that must not be forgeable pins labels that journald sets. It pins
   `emitter_uid="0"` for PID 1 and root daemons and `transport` for kernel and
   audit lines. For a service user's manager, it pins `service` plus
-  `transport="journal"`. A container writes as `syslog` or `stdout`, so it cannot pass for
-  its manager. A pod with the journald log driver also writes as `journal`, with
+  `transport="journal"`. A container writes as `syslog` or `stdout`, so it
+  cannot pass for its manager. A pod with the journald log driver also writes as `journal`, with
   `container` set, so a rule on its lines pins `container`.
 - A rule on `syslog_identifier` trusts every container of that service, because
   the sender chooses the identifier.
@@ -46,8 +46,8 @@ dashboard.
 
 Copy `monitoring/dashboards/` into the VM's `configs/dashboards/monitoring/`.
 Grafana reloads them within ten seconds, so one iteration costs less than a
-minute. A copied dashboard has no link bar until a deploy that changes this service's
-files adds it.
+minute. A copied dashboard has no link bar until a deploy that changes this
+service's files adds it.
 
 A deploy that changes this service's files removes the drop-in. Otherwise
 delete it by hand.
